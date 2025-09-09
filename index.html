@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profilul Motociclistului Român - Cercetare Științifică</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        .language-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .lang-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #2980b9, #3498db);
+        }
+
+        .lang-btn:active {
+            transform: translateY(0);
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .nav-link {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(45deg, #2980b9, #1f618d);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #34495e;
+            font-size: 1.5em;
+            margin: 20px 0 15px 0;
+        }
+
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .finding-card {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .finding-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .finding-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .finding-description {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+            margin: 20px 0;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-container:hover {
+            transform: translateY(-3px);
+        }
+
+        .chart-container img {
+            width: 100%;
+            height: auto;
+            min-height: 250px;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            flex-grow: 1;
+        }
+
+        .chart-container img:hover {
+            transform: scale(1.05);
+        }
+
+        .zoom-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(52, 152, 219, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .zoom-btn:hover {
+            background: rgba(41, 128, 185, 1);
+            transform: scale(1.1);
+        }
+
+        .chart-container {
+            position: relative;
+        }
+
+        /* Modal pentru zoom */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 1200px;
+            top: 50%;
+            transform: translateY(-50%);
+            text-align: center;
+        }
+
+        .modal img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-title {
+            color: white;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #ff6b6b;
+        }
+
+        /* Expandable Section Styles */
+        .expandable-section {
+            margin-top: 20px;
+        }
+
+        .expand-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            width: 100%;
+            justify-content: center;
+        }
+
+        .expand-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .expand-icon {
+            font-size: 16px;
+        }
+
+        .expand-arrow {
+            transition: transform 0.3s ease;
+            font-size: 12px;
+        }
+
+        .expand-btn.expanded .expand-arrow {
+            transform: rotate(180deg);
+        }
+
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            margin-top: 15px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .expandable-content.expanded {
+            max-height: 2000px;
+            padding: 20px;
+        }
+
+        .detailed-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .stat-group {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-group h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .stat-item {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .stat-item strong {
+            color: #1a252f;
+            font-weight: 700;
+        }
+
+        .stat-item em {
+            color: #34495e;
+            font-style: italic;
+        }
+
+
+        .chart-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .recommendations {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .recommendations h2 {
+            color: white;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .recommendation-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .recommendation-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .filter-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .filter-btn {
+            background: #ecf0f1;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .filter-btn:hover {
+            background: #bdc3c7;
+        }
+
+        .filter-btn.active:hover {
+            background: #2980b9;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .methodology {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .methodology h2 {
+            color: white;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .methodology-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #3498db, #9b59b6, #e74c3c, #f39c12, #2ecc71, #3498db);
+            background-size: 200% 100%;
+            animation: rainbow 3s linear infinite;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-main {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3498db, #9b59b6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: white;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            animation: bounce 2s infinite;
+        }
+
+        .footer-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .footer-subtitle {
+            color: #495057;
+            font-size: 0.9em;
+            margin: 5px 0 0 0;
+        }
+
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-section h4 {
+            color: #2c3e50;
+            margin: 0;
+            font-size: 1.1em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section p {
+            margin: 0;
+            color: #495057;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .footer-section a {
+            color: #3498db;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-section a:hover {
+            color: #2980b9;
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #2980b9, #1f4e79);
+        }
+
+        .social-links a svg {
+            width: 20px;
+            height: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-bottom {
+            border-top: 2px solid #3498db;
+            padding-top: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-bottom::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, #3498db, #9b59b6);
+            border-radius: 2px;
+        }
+
+        .footer-description {
+            color: #495057;
+            font-size: 1em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .copyright {
+            color: #6c757d;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .copyright::before {
+            content: '🏍️';
+            font-size: 1.2em;
+        }
+
+        .footer-divider {
+            color: #bdc3c7;
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            .footer {
+                padding: 30px 20px;
+                margin-top: 30px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-brand {
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .copyright {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+
+        .summary-section {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(155, 89, 182, 0.1));
+            border: 2px solid rgba(52, 152, 219, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #9b59b6, #e74c3c, #f39c12);
+            animation: rainbow 3s ease-in-out infinite;
+        }
+
+        @keyframes rainbow {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .summary-section h3 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .category-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .category-section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-section h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .summary-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(52, 152, 219, 0.1), rgba(155, 89, 182, 0.1));
+            transition: width 0.3s ease;
+        }
+
+        .summary-item:hover::before {
+            width: 100%;
+        }
+
+        .summary-item:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+            border-left-color: #9b59b6;
+        }
+
+        .summary-item.highlight {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(155, 89, 182, 0.1));
+            border-left-color: #e74c3c;
+            box-shadow: 0 4px 20px rgba(231, 76, 60, 0.2);
+        }
+
+        .summary-item.highlight:hover {
+            border-left-color: #f39c12;
+            box-shadow: 0 6px 30px rgba(243, 156, 18, 0.3);
+        }
+
+        .stat-icon {
+            font-size: 2em;
+            min-width: 50px;
+            text-align: center;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+
+        .stat-content {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-content strong {
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .stat-detail {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .findings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-container {
+                min-height: 300px;
+                padding: 15px;
+            }
+            
+            .chart-container img {
+                min-height: 200px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 10px;
+            }
+            
+            .modal img {
+                max-height: 70vh;
+            }
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="language-toggle">
+                <button id="langBtn" class="lang-btn" onclick="toggleLanguage()">EN</button>
+            </div>
+            <h1 id="mainTitle">🏍️ Profilul Motociclistului Român</h1>
+            <p id="subtitle" class="subtitle">Cercetare Științifică despre Diferențele de Gen în Comportamentul de Condus</p>
+            
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-number">91</div>
+                    <div class="stat-label" data-ro="Participanți" data-en="Participants">Participanți</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">35</div>
+                    <div class="stat-label" data-ro="Grafice Analizate" data-en="Analyzed Charts">Grafice Analizate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label" data-ro="Ipoteze Principale" data-en="Main Hypotheses">Ipoteze Principale</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label" data-ro="Ipoteză Confirmată" data-en="Confirmed Hypothesis">Ipoteză Confirmată</div>
+                </div>
+            </div>
+        </header>
+
+        <nav>
+            <div class="nav-links">
+                <a href="#rezultate" class="nav-link" data-ro="📊 Rezultate Principale" data-en="📊 Main Results">📊 Rezultate Principale</a>
+                <a href="#grafice" class="nav-link" data-ro="📈 Grafice și Analize" data-en="📈 Charts and Analysis">📈 Grafice și Analize</a>
+                <a href="#metodologie" class="nav-link" data-ro="🔬 Metodologie" data-en="🔬 Methodology">🔬 Metodologie</a>
+                <a href="#recomandari" class="nav-link" data-ro="💡 Recomandări" data-en="💡 Recommendations">💡 Recomandări</a>
+                <a href="#concluzii" class="nav-link" data-ro="🎯 Concluzii" data-en="🎯 Conclusions">🎯 Concluzii</a>
+            </div>
+        </nav>
+
+        <section id="rezultate" class="section">
+            <h2 id="sectionResults" data-ro="📊 Rezultate Principale" data-en="📊 Main Results">📊 Rezultate Principale</h2>
+            
+            <p id="sampleInfo" style="font-size: 1.1em; margin-bottom: 20px; color: #7f8c8d;" data-ro="<strong>Eșantionul final:</strong> 91 de participanți, dintre care 86 au avut date complete pentru analizele statistice." data-en="<strong>Final sample:</strong> 91 participants, of which 86 had complete data for statistical analyses.">
+                <strong>Eșantionul final:</strong> 91 de participanți, dintre care 86 au avut date complete pentru analizele statistice.
+            </p>
+            
+            <div class="findings-grid">
+                <div class="finding-card">
+                    <div class="finding-title" data-ro="✅ Viteza Maximă - Diferențe Semnificative" data-en="✅ Maximum Speed - Significant Differences">✅ Viteza Maximă - Diferențe Semnificative</div>
+                    <div class="finding-description" data-ro="Femeile motocicliste raportează o viteză maximă semnificativ mai scăzută (156 km/h) comparativ cu bărbații (187 km/h). Diferența este statistic semnificativă (p = 0.005)." data-en="Female motorcyclists report a significantly lower maximum speed (156 km/h) compared to men (187 km/h). The difference is statistically significant (p = 0.005).">
+                        Femeile motocicliste raportează o viteză maximă semnificativ mai scăzută (156 km/h) 
+                        comparativ cu bărbații (187 km/h). Diferența este statistic semnificativă (p = 0.005).
+                    </div>
+                </div>
+                
+                <div class="finding-card">
+                    <div class="finding-title" data-ro="❌ Accidente - Fără Diferențe" data-en="❌ Accidents - No Differences">❌ Accidente - Fără Diferențe</div>
+                    <div class="finding-description" data-ro="Nu s-au găsit diferențe semnificative între genuri în ceea ce privește numărul de accidente majore raportate (p = 0.683)." data-en="No significant differences were found between genders regarding the number of major accidents reported (p = 0.683).">
+                        Nu s-au găsit diferențe semnificative între genuri în ceea ce privește 
+                        numărul de accidente majore raportate (p = 0.683).
+                    </div>
+                </div>
+                
+                <div class="finding-card">
+                    <div class="finding-title" data-ro="❌ Amenzi - Fără Diferențe" data-en="❌ Fines - No Differences">❌ Amenzi - Fără Diferențe</div>
+                    <div class="finding-description" data-ro="Nu s-au identificat diferențe semnificative în numărul de amenzi primite între femei și bărbați motocicliști (p = 0.166)." data-en="No significant differences were identified in the number of fines received between female and male motorcyclists (p = 0.166).">
+                        Nu s-au identificat diferențe semnificative în numărul de amenzi primite 
+                        între femei și bărbați motocicliști (p = 0.166).
+                    </div>
+                </div>
+                
+                <div class="finding-card">
+                    <div class="finding-title" data-ro="🔍 Anxietatea Nu Mediază" data-en="🔍 Anxiety Does Not Mediate">🔍 Anxietatea Nu Mediază</div>
+                    <div class="finding-description" data-ro="Nivelul de anxietate nu explică relația dintre gen și viteza maximă. Nu s-a găsit corelație semnificativă (rho = 0.026, p = 0.816)." data-en="The level of anxiety does not explain the relationship between gender and maximum speed. No significant correlation was found (rho = 0.026, p = 0.816).">
+                        Nivelul de anxietate nu explică relația dintre gen și viteza maximă. 
+                        Nu s-a găsit corelație semnificativă (rho = 0.026, p = 0.816).
+                    </div>
+                </div>
+                
+                <div class="finding-card">
+                    <div class="finding-title" data-ro="📊 Analize Suplimentare" data-en="📊 Supplementary Analyses">📊 Analize Suplimentare</div>
+                    <div class="finding-description" data-ro="S-au realizat și analize de regresie liniară și de mediere pentru a explora relațiile complexe între variabilele studiate." data-en="Linear regression and mediation analyses were performed to explore complex relationships between the studied variables.">
+                        S-au realizat și analize de regresie liniară și de mediere pentru a explora 
+                        relațiile complexe între variabilele studiate.
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <h3>🏆 Scorurile Cele Mai Ridicate (din 91 de completări)</h3>
+                <div class="summary-content">
+                    <div class="summary-categories">
+                        <div class="category-section">
+                            <h4>👥 Demografice</h4>
+                            <div class="summary-grid">
+                                <div class="summary-item highlight">
+                                    <div class="stat-icon">👤</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Sex:" data-en="Sex:">Sex:</strong> <span data-ro="62.6% masculin, 37.4% feminin" data-en="62.6% male, 37.4% female">62.6% masculin, 37.4% feminin</span>
+                                        <div class="stat-detail" data-ro="Vârste între 25-44 majoritatea" data-en="Ages between 25-44 majority">Vârste între 25-44 majoritatea</div>
+                                    </div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="stat-icon">💼</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Ocupație:" data-en="Occupation:">Ocupație:</strong> <span data-ro="Programator, Antreprenor" data-en="Programmer, Entrepreneur">Programator, Antreprenor</span>
+                                    </div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="stat-icon">🎓</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Nivel de studii:" data-en="Education Level:">Nivel de studii:</strong> <span data-ro="Facultate (57.1%)" data-en="University (57.1%)">Facultate (57.1%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category-section">
+                            <h4>🏍️ Motociclete</h4>
+                            <div class="summary-grid">
+                                <div class="summary-item highlight">
+                                    <div class="stat-icon">🏆</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Model motor de început:" data-en="Starter motorcycle model:">Model motor de început:</strong> <span data-ro="Honda Hornet (20%) și Kawasaki ER6F (11.5%)" data-en="Honda Hornet (20%) and Kawasaki ER6F (11.5%)">Honda Hornet (20%) și Kawasaki ER6F (11.5%)</span>
+                                    </div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="stat-icon">⚡</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Cai putere:" data-en="Horsepower:">Cai putere:</strong> <span data-ro="~90" data-en="~90">~90</span>
+                                    </div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="stat-icon">🛵</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Tip motocicletă în prezent:" data-en="Current motorcycle type:">Tip motocicletă în prezent:</strong> <span data-ro="Naked (40.7%)" data-en="Naked (40.7%)">Naked (40.7%)</span>
+                                    </div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="stat-icon">🔧</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Capacitatea cilindrică medie:" data-en="Average engine capacity:">Capacitatea cilindrică medie:</strong> <span data-ro="~650" data-en="~650">~650</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category-section">
+                            <h4>🚀 Comportament</h4>
+                            <div class="summary-grid">
+                                <div class="summary-item highlight">
+                                    <div class="stat-icon">📅</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Frecvența condusului:" data-en="Riding frequency:">Frecvența condusului:</strong> <span data-ro="1/săptămână (89%)" data-en="1/week (89%)">1/săptămână (89%)</span>
+                                    </div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="stat-icon">🛡️</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Echipament de protecție:" data-en="Protective equipment:">Echipament de protecție:</strong> <span data-ro="71.4%" data-en="71.4%">71.4%</span>
+                                    </div>
+                                </div>
+                                <div class="summary-item highlight">
+                                    <div class="stat-icon">🏁</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Viteza maximă:" data-en="Maximum speed:">Viteza maximă:</strong> <span data-ro="270 km/h" data-en="270 km/h">270 km/h</span>
+                                        <div class="stat-detail" data-ro="Ca pasager: 250 km/h" data-en="As passenger: 250 km/h">Ca pasager: 250 km/h</div>
+                                    </div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="stat-icon">💝</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Motivația:" data-en="Motivation:">Motivația:</strong> <span data-ro="plăcerea și sentimentul de libertate" data-en="pleasure and feeling of freedom">plăcerea și sentimentul de libertate</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category-section">
+                            <h4>⚠️ Siguranță</h4>
+                            <div class="summary-grid">
+                                <div class="summary-item">
+                                    <div class="stat-icon">✅</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Amenzi:" data-en="Fines:">Amenzi:</strong> <span data-ro="79.1% nu au primit amendă" data-en="79.1% did not receive a fine">79.1% nu au primit amendă</span>
+                                    </div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="stat-icon">⚠️</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Incidente minore:" data-en="Minor incidents:">Incidente minore:</strong> <span data-ro="79.1% au avut" data-en="79.1% had">79.1% au avut</span>
+                                    </div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="stat-icon">🚨</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Accidente majore:" data-en="Major accidents:">Accidente majore:</strong> <span data-ro="72.5% NU au avut" data-en="72.5% did NOT have">72.5% NU au avut</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category-section">
+                            <h4>👨‍👩‍👧‍👦 Familie</h4>
+                            <div class="summary-grid">
+                                <div class="summary-item">
+                                    <div class="stat-icon">👶</div>
+                                    <div class="stat-content">
+                                        <strong data-ro="Copii și condus:" data-en="Children and riding:">Copii și condus:</strong> <span data-ro="11.2% s-au oprit temporar" data-en="11.2% stopped temporarily">11.2% s-au oprit temporar</span>
+                                        <div class="stat-detail" data-ro="38.5% au copii, 38.5% căsătoriți, 25.3% singuri" data-en="38.5% have children, 38.5% married, 25.3% single">38.5% au copii, 38.5% căsătoriți, 25.3% singuri</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>📈 Statistici Detaliate</h3>
+            <div class="findings-grid">
+                <div class="finding-card">
+                    <div class="finding-title" data-ro="Test t pentru Viteza Maximă" data-en="t-test for Maximum Speed">Test t pentru Viteza Maximă</div>
+                    <div class="finding-description" data-ro="t(84) = -2.88, p = 0.005<br>Interval de încredere 95%: [-51.77, -9.47]<br>Mărimea efectului (Cohen's d): ≈ 0.62 (efect mediu-spre-mare)" data-en="t(84) = -2.88, p = 0.005<br>95% Confidence Interval: [-51.77, -9.47]<br>Effect size (Cohen's d): ≈ 0.62 (medium-to-large effect)">
+                        t(84) = -2.88, p = 0.005<br>
+                        Interval de încredere 95%: [-51.77, -9.47]<br>
+                        Mărimea efectului (Cohen's d): ≈ 0.62 (efect mediu-spre-mare)
+                    </div>
+                </div>
+                
+                <div class="finding-card">
+                    <div class="finding-title" data-ro="Analiza de Regresie" data-en="Regression Analysis">Analiza de Regresie</div>
+                    <div class="finding-description" data-ro="R² ajustat = 0.103<br>F(2, 83) = 5.891, p = 0.004<br>Genul rămâne predictor semnificativ (B = 33.57, p = 0.002)" data-en="Adjusted R² = 0.103<br>F(2, 83) = 5.891, p = 0.004<br>Gender remains a significant predictor (B = 33.57, p = 0.002)">
+                        R² ajustat = 0.103<br>
+                        F(2, 83) = 5.891, p = 0.004<br>
+                        Genul rămâne predictor semnificativ (B = 33.57, p = 0.002)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="expandable-section">
+                <button class="expand-btn" onclick="toggleExpandable('stats-details')">
+                    <span class="expand-icon">📊</span>
+                    <span class="expand-text" data-ro="Vezi toate statisticile detaliate" data-en="See all detailed statistics">Vezi toate statisticile detaliate</span>
+                    <span class="expand-arrow">▼</span>
+                </button>
+                
+                <div id="stats-details" class="expandable-content">
+                    <div class="detailed-stats-grid">
+                        <div class="stat-group">
+                            <h4 data-ro="🧮 Teste Statistiche Principale" data-en="🧮 Main Statistical Tests">🧮 Teste Statistiche Principale</h4>
+                            <div class="stat-item">
+                                <strong data-ro="Test Mann-Whitney U:" data-en="Mann-Whitney U Test:">Test Mann-Whitney U:</strong> <span data-ro="W = 557.5, p = 0.004" data-en="W = 557.5, p = 0.004">W = 557.5, p = 0.004</span><br>
+                                <em data-ro="Confirmă diferența semnificativă în distribuțiile vitezei maxime între genuri" data-en="Confirms significant difference in maximum speed distributions between genders">Confirmă diferența semnificativă în distribuțiile vitezei maxime între genuri</em>
+                            </div>
+                            <div class="stat-item">
+                                <strong data-ro="Teste Chi-pătrat:" data-en="Chi-square Tests:">Teste Chi-pătrat:</strong><br>
+                                <span data-ro="• Accidente: χ²(1) = 0.167, p = 0.683 (nonsemnificativ)<br>• Amenzi: χ²(1) = 1.920, p = 0.166 (nonsemnificativ)" data-en="• Accidents: χ²(1) = 0.167, p = 0.683 (non-significant)<br>• Fines: χ²(1) = 1.920, p = 0.166 (non-significant)">• Accidente: χ²(1) = 0.167, p = 0.683 (nonsemnificativ)<br>• Amenzi: χ²(1) = 1.920, p = 0.166 (nonsemnificativ)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-group">
+                            <h4 data-ro="🔗 Corelații Spearman" data-en="🔗 Spearman Correlations">🔗 Corelații Spearman</h4>
+                            <div class="stat-item">
+                                <strong data-ro="Viteză-Anxietate:" data-en="Speed-Anxiety:">Viteză-Anxietate:</strong> <span data-ro="rho = 0.026, p = 0.816 (nonsemnificativ)" data-en="rho = 0.026, p = 0.816 (non-significant)">rho = 0.026, p = 0.816 (nonsemnificativ)</span><br>
+                                <strong data-ro="Viteză-Gen:" data-en="Speed-Gender:">Viteză-Gen:</strong> <span data-ro="rho = 0.30" data-en="rho = 0.30">rho = 0.30</span><br>
+                                <strong data-ro="Anxietate-Gen:" data-en="Anxiety-Gender:">Anxietate-Gen:</strong> <span data-ro="rho = -0.15" data-en="rho = -0.15">rho = -0.15</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-group">
+                            <h4 data-ro="🎭 Analiza de Mediere" data-en="🎭 Mediation Analysis">🎭 Analiza de Mediere</h4>
+                            <div class="stat-item">
+                                <strong data-ro="Efectul indirect (ACME):" data-en="Indirect effect (ACME):">Efectul indirect (ACME):</strong> <span data-ro="-2.95, p = 0.222 (nonsemnificativ)" data-en="-2.95, p = 0.222 (non-significant)">-2.95, p = 0.222 (nonsemnificativ)</span><br>
+                                <strong data-ro="Efectul direct (ADE):" data-en="Direct effect (ADE):">Efectul direct (ADE):</strong> <span data-ro="33.57, p = 0.002 (semnificativ)" data-en="33.57, p = 0.002 (significant)">33.57, p = 0.002 (semnificativ)</span><br>
+                                <strong data-ro="Efectul total:" data-en="Total effect:">Efectul total:</strong> <span data-ro="30.62, p = 0.002" data-en="30.62, p = 0.002">30.62, p = 0.002</span><br>
+                                <strong data-ro="Proporția mediată:" data-en="Mediated proportion:">Proporția mediată:</strong> <span data-ro="-9.6% (nonsemnificativ)" data-en="-9.6% (non-significant)">-9.6% (nonsemnificativ)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-group">
+                            <h4 data-ro="⚡ Puterea Statistică" data-en="⚡ Statistical Power">⚡ Puterea Statistică</h4>
+                            <div class="stat-item">
+                                <strong data-ro="Viteză maximă:" data-en="Maximum speed:">Viteză maximă:</strong> <span data-ro="~85% (bună putere)" data-en="~85% (good power)">~85% (bună putere)</span><br>
+                                <strong data-ro="Corelația anxietate-viteză:" data-en="Anxiety-speed correlation:">Corelația anxietate-viteză:</strong> <span data-ro="~6% (foarte scăzută)" data-en="~6% (very low)">~6% (foarte scăzută)</span><br>
+                                <strong data-ro="Eșantion:" data-en="Sample:">Eșantion:</strong> <span data-ro="N = 86 pentru analizele principale" data-en="N = 86 for main analyses">N = 86 pentru analizele principale</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-group">
+                            <h4 data-ro="📋 Metodologie Detaliată" data-en="📋 Detailed Methodology">📋 Metodologie Detaliată</h4>
+                            <div class="stat-item">
+                                <strong data-ro="Eșantionare:" data-en="Sampling:">Eșantionare:</strong> <span data-ro="Conveniență non-probabilistică" data-en="Non-probabilistic convenience">Conveniență non-probabilistică</span><br>
+                                <strong data-ro="Platformă:" data-en="Platform:">Platformă:</strong> <span data-ro="Google Forms" data-en="Google Forms">Google Forms</span><br>
+                                <strong data-ro="Distribuție:" data-en="Distribution:">Distribuție:</strong> <span data-ro="Facebook \"MOTOCICLISM.ro\" (51.000+ membri)" data-en="Facebook \"MOTOCICLISM.ro\" (51,000+ members)">Facebook "MOTOCICLISM.ro" (51.000+ membri)</span><br>
+                                <strong data-ro="Software:" data-en="Software:">Software:</strong> <span data-ro="R Studio cu pachete: tidyverse, psych, ggplot2, rstatix, pwr, mediation" data-en="R Studio with packages: tidyverse, psych, ggplot2, rstatix, pwr, mediation">R Studio cu pachete: tidyverse, psych, ggplot2, rstatix, pwr, mediation</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-group">
+                            <h4 data-ro="🔬 Asumpții și Verificări" data-en="🔬 Assumptions and Checks">🔬 Asumpții și Verificări</h4>
+                            <div class="stat-item">
+                                <strong data-ro="Normalitatea:" data-en="Normality:">Normalitatea:</strong> <span data-ro="testul Shapiro-Wilk" data-en="Shapiro-Wilk test">testul Shapiro-Wilk</span><br>
+                                <strong data-ro="Pragul de semnificație:" data-en="Significance level:">Pragul de semnificație:</strong> <span data-ro="α = 0.05" data-en="α = 0.05">α = 0.05</span><br>
+                                <strong data-ro="Date lipsă:" data-en="Missing data:">Date lipsă:</strong> <span data-ro="excludere per analiză (listwise deletion)" data-en="exclusion per analysis (listwise deletion)">excludere per analiză (listwise deletion)</span><br>
+                                <strong data-ro="Bootstrap:" data-en="Bootstrap:">Bootstrap:</strong> <span data-ro="1000 de simulări pentru analiza de mediere" data-en="1000 simulations for mediation analysis">1000 de simulări pentru analiza de mediere</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="grafice" class="section">
+            <h2 id="sectionCharts" data-ro="📈 Grafice și Analize Vizuale" data-en="📈 Charts and Visual Analysis">📈 Grafice și Analize Vizuale</h2>
+            
+            <div class="filter-section">
+                <h3 id="filterTitle" data-ro="🔍 Filtrează Graficele" data-en="🔍 Filter Charts">🔍 Filtrează Graficele</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all" data-ro="Toate" data-en="All">Toate</button>
+                    <button class="filter-btn" data-filter="demografice" data-ro="Demografice" data-en="Demographics">Demografice</button>
+                    <button class="filter-btn" data-filter="comportament" data-ro="Comportament" data-en="Behavior">Comportament</button>
+                    <button class="filter-btn" data-filter="statistice" data-ro="Statistice" data-en="Statistics">Statistice</button>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <!-- ===== GRAFICE DEMOGRAFICE ===== -->
+                <div class="chart-container" data-category="demografice">
+                    <div class="chart-title">Distribuția Vârstei Participanților</div>
+                    <img src="graphs/imagine_1.png" alt="Distribuția vârstei" onclick="openModal('graphs/imagine_1.png', 'Distribuția Vârstei Participanților')">
+                    <button class="zoom-btn" onclick="openModal('graphs/imagine_1.png', 'Distribuția Vârstei Participanților')">🔍</button>
+                </div>
+
+                <div class="chart-container" data-category="demografice">
+                    <div class="chart-title">Nivel educație</div>
+                    <img src="graphs/imagine_23.png" alt="Nivelul de educație">
+                </div>
+
+                <div class="chart-container" data-category="demografice">
+                    <div class="chart-title">Ocupația</div>
+                    <img src="graphs/imagine_29.png" alt="Distribuția ocupațiilor">
+                </div>
+
+                <div class="chart-container" data-category="demografice">
+                    <div class="chart-title">Aveți copii?</div>
+                    <img src="graphs/imagine_14.png" alt="Prezența copiilor">
+                </div>
+
+                <div class="chart-container" data-category="demografice">
+                    <div class="chart-title">Conduceți în prezent motocicleta?</div>
+                    <img src="graphs/imagine_33.png" alt="Conducerea în prezent">
+                </div>
+
+                <div class="chart-container" data-category="demografice">
+                    <div class="chart-title">Exista cineva care v-a inspirat pasiunea pentru motociclete?</div>
+                    <img src="graphs/imagine_2.png" alt="Inspirația pentru motociclete">
+                </div>
+
+
+                <!-- ===== GRAFICE COMPORTAMENT ===== -->
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">De câți ani aveți permisul pentru categoria A?</div>
+                    <img src="graphs/imagine_11.png" alt="Anii de experiență cu permisul categoria A">
+                </div>
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">Marca motorului de început</div>
+                    <img src="graphs/imagine_27.png" alt="Marca motorului de început">
+                </div>
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">Model motorului de început</div>
+                    <img src="graphs/imagine_28.png" alt="Model motorului de început">
+                </div>
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">Câți cai putere (model de început)</div>
+                    <img src="graphs/imagine_26.png" alt="Distribuția cai putere model de început">
+                </div>
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">Capacitatea cilindrică a motorului?</div>
+                    <img src="graphs/imagine_35.png" alt="Capacitatea cilindrică">
+                </div>
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">Viteza maximă cu care ați mers când conduceați motocicleta?</div>
+                    <img src="graphs/imagine_9.png" alt="Viteza maximă cu motocicleta">
+                </div>
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">Viteza maximă cu care ați mers ca pasager?</div>
+                    <img src="graphs/imagine_10.png" alt="Viteza maximă ca pasager">
+                </div>
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">Ați avut incidente minore cu motocicleta până acum?</div>
+                    <img src="graphs/imagine_5.png" alt="Incidente minore cu motocicleta">
+                </div>
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">Dacă da, câte incidente minore ați avut?</div>
+                    <img src="graphs/imagine_6.png" alt="Numărul de incidente minore">
+                </div>
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">Ați avut accidente majore cu motocicleta până acum?</div>
+                    <img src="graphs/imagine_3.png" alt="Accidente majore cu motocicleta">
+                </div>
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">Ați luat amendă vreodată când conduceați motocicleta?</div>
+                    <img src="graphs/imagine_7.png" alt="Amenzi primite cu motocicleta">
+                </div>
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">Ce vă determină să conduceți motocicleta?</div>
+                    <img src="graphs/imagine_34.png" alt="Motivațiile pentru condus">
+                </div>
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">V-ați oprit din condus după ce ați făcut copii?</div>
+                    <img src="graphs/imagine_15.png" alt="Oprirea condusului după copii">
+                </div>
+
+
+                <div class="chart-container" data-category="comportament">
+                    <div class="chart-title">Cât de des conduceți motocicleta în sezon?</div>
+                    <img src="graphs/imagine_17.png" alt="Frecvența condusului în sezon">
+                </div>
+
+
+
+                <!-- ===== GRAFICE STATISTICE ===== -->
+                <div class="chart-container" data-category="statistice">
+                    <div class="chart-title">Boxplot Viteza Maximă pe Gen</div>
+                    <img src="figures/distribuție viteză maximă pe sexe.png" alt="Boxplot viteza pe gen">
+                </div>
+
+                <div class="chart-container" data-category="statistice">
+                    <div class="chart-title">Corelația dintre Anxietate și Viteza Maximă</div>
+                    <img src="figures/Corelație între anxietate și viteză.png" alt="Corelația anxietate-viteză">
+                </div>
+
+
+
+
+
+            </div>
+        </section>
+
+        <section id="metodologie" class="methodology">
+            <h2 id="sectionMethodology" data-ro="🔬 Metodologia Cercetării" data-en="🔬 Research Methodology">🔬 Metodologia Cercetării</h2>
+            
+            <div class="methodology-item">
+                <h4 data-ro="📋 Designul Studiului" data-en="📋 Study Design">📋 Designul Studiului</h4>
+                <p data-ro="Studiu cantitativ, descriptiv și corelațional cu abordare transversală. Datele au fost colectate o singură dată, oferind o \"poză\" de moment a comunității motocicliștilor din România." data-en="Quantitative, descriptive, and correlational study with a cross-sectional approach. Data was collected once, providing a \"snapshot\" of the motorcyclist community in Romania.">Studiu cantitativ, descriptiv și corelațional cu abordare transversală. Datele au fost colectate o singură dată, oferind o "poză" de moment a comunității motocicliștilor din România.</p>
+            </div>
+
+            <div class="methodology-item">
+                <h4 data-ro="👥 Eșantionul" data-en="👥 Sample">👥 Eșantionul</h4>
+                <p data-ro="N = 91 motocicliști români (bărbați și femei) cu vârsta minimă de 16 ani. Din aceștia, 86 au avut date complete și valide pentru analizele statistice. Eșantion de conveniență distribuit prin grupul Facebook \"MOTOCICLISM.ro\" (peste 51.000 de membri)." data-en="N = 91 Romanian motorcyclists (men and women) with a minimum age of 16 years. Of these, 86 had complete and valid data for statistical analyses. Convenience sample distributed through the Facebook group \"MOTOCICLISM.ro\" (over 51,000 members).">N = 91 motocicliști români (bărbați și femei) cu vârsta minimă de 16 ani. Din aceștia, 86 au avut date complete și valide pentru analizele statistice. Eșantion de conveniență distribuit prin grupul Facebook "MOTOCICLISM.ro" (peste 51.000 de membri).</p>
+            </div>
+
+            <div class="methodology-item">
+                <h4 data-ro="📊 Instrumente de Măsurare" data-en="📊 Measurement Instruments">📊 Instrumente de Măsurare</h4>
+                <p data-ro="Chestionar online structurat cu secțiuni pentru: date demografice, experiență moto, comportamente de condus, siguranță și riscuri, factori personali și anxietate (7 itemi preluați din DASS-21)." data-en="Online structured questionnaire with sections for: demographic data, motorcycle experience, driving behaviors, safety and risks, personal factors, and anxiety (7 items taken from DASS-21).">Chestionar online structurat cu secțiuni pentru: date demografice, experiență moto, comportamente de condus, siguranță și riscuri, factori personali și anxietate (7 itemi preluați din DASS-21).</p>
+            </div>
+
+            <div class="methodology-item">
+                <h4 data-ro="🔢 Analiza Statistică" data-en="🔢 Statistical Analysis">🔢 Analiza Statistică</h4>
+                <p data-ro="Teste t pentru eșantioane independente, Chi-pătrat, corelații Spearman, regresie liniară și analiză de mediere. Pragul de semnificație: p < 0.05. Software: R Studio." data-en="t-tests for independent samples, Chi-square, Spearman correlations, linear regression and mediation analysis. Significance level: p < 0.05. Software: R Studio.">Teste t pentru eșantioane independente, Chi-pătrat, corelații Spearman, regresie liniară și analiză de mediere. Pragul de semnificație: p < 0.05. Software: R Studio.</p>
+            </div>
+        </section>
+
+        <section id="recomandari" class="recommendations">
+            <h2 id="sectionRecommendations" data-ro="💡 Recomandări pentru Comunitatea de Motocicliști" data-en="💡 Recommendations for the Motorcyclist Community">💡 Recomandări pentru Comunitatea de Motocicliști</h2>
+            
+            <div class="recommendation-item">
+                <h4 data-ro="🛡️ Campanii de Siguranță Segmentate" data-en="🛡️ Segmented Safety Campaigns">🛡️ Campanii de Siguranță Segmentate</h4>
+                <p data-ro="Dezvoltarea de mesaje de siguranță rutieră adaptate specificului fiecărui gen, ținând cont de diferențele identificate în comportamentul de condus." data-en="Development of road safety messages adapted to the specific characteristics of each gender, taking into account the differences identified in driving behavior.">Dezvoltarea de mesaje de siguranță rutieră adaptate specificului fiecărui gen, ținând cont de diferențele identificate în comportamentul de condus.</p>
+            </div>
+
+            <div class="recommendation-item">
+                <h4 data-ro="📚 Educație și Conștientizare" data-en="📚 Education and Awareness">📚 Educație și Conștientizare</h4>
+                <p data-ro="Organizarea de sesiuni de educație rutieră specifice pentru motocicliști, cu accent pe factorii de risc și tehnici de condus defensiv." data-en="Organization of road education sessions specifically for motorcyclists, with emphasis on risk factors and defensive driving techniques.">Organizarea de sesiuni de educație rutieră specifice pentru motocicliști, cu accent pe factorii de risc și tehnici de condus defensiv.</p>
+            </div>
+
+            <div class="recommendation-item">
+                <h4 data-ro="🤝 Comunitate și Sprijin" data-en="🤝 Community and Support">🤝 Comunitate și Sprijin</h4>
+                <p data-ro="Încurajarea formării de comunități mixte de motocicliști care să promoveze schimbul de experiențe și învățături între genuri." data-en="Encouraging the formation of mixed motorcyclist communities that promote the exchange of experiences and learning between genders.">Încurajarea formării de comunități mixte de motocicliști care să promoveze schimbul de experiențe și învățături între genuri.</p>
+            </div>
+
+            <div class="recommendation-item">
+                <h4 data-ro="🔬 Cercetare Continuă" data-en="🔬 Continuous Research">🔬 Cercetare Continuă</h4>
+                <p data-ro="Susținerea unor studii mai ample și reprezentative pentru a înțelege mai bine factorii care influențează comportamentul motociclistic în România." data-en="Supporting broader and more representative studies to better understand the factors that influence motorcycling behavior in Romania.">Susținerea unor studii mai ample și reprezentative pentru a înțelege mai bine factorii care influențează comportamentul motociclistic în România.</p>
+            </div>
+
+            <div class="recommendation-item">
+                <h4 data-ro="⚖️ Politici Publice" data-en="⚖️ Public Policies">⚖️ Politici Publice</h4>
+                <p data-ro="Utilizarea rezultatelor pentru informarea politicilor publice privind siguranța rutieră și dezvoltarea de programe de prevenție a accidentelor." data-en="Using the results to inform public policies regarding road safety and developing accident prevention programs.">Utilizarea rezultatelor pentru informarea politicilor publice privind siguranța rutieră și dezvoltarea de programe de prevenție a accidentelor.</p>
+            </div>
+        </section>
+
+        <section id="concluzii" class="section">
+            <h2 id="sectionConclusions" data-ro="🎯 Concluzii și Implicații" data-en="🎯 Conclusions and Implications">🎯 Concluzii și Implicații</h2>
+            
+            <h3 id="keyFindings" data-ro="🔍 Descoperiri Cheie" data-en="🔍 Key Findings">🔍 Descoperiri Cheie</h3>
+            <div class="findings-grid">
+                <div class="finding-card">
+                    <div class="finding-title" data-ro="Diferențe de Gen în Viteză" data-en="Gender Differences in Speed">Diferențe de Gen în Viteză</div>
+                    <div class="finding-description" data-ro="Femeile motocicliste demonstrează o abordare mai prudentă în ceea ce privește viteza maximă, ceea ce poate reflecta o mai mică înclinație spre asumarea riscurilor." data-en="Female motorcyclists demonstrate a more cautious approach regarding maximum speed, which may reflect a lower inclination towards risk-taking.">
+                        Femeile motocicliste demonstrează o abordare mai prudentă în ceea ce privește viteza maximă, 
+                        ceea ce poate reflecta o mai mică înclinație spre asumarea riscurilor.
+                    </div>
+                </div>
+                
+                <div class="finding-card">
+                    <div class="finding-title" data-ro="Complexitatea Comportamentului" data-en="Behavioral Complexity">Complexitatea Comportamentului</div>
+                    <div class="finding-description" data-ro="Viteza nu este singurul factor determinant în accidente și amenzi, sugerând că alți factori joacă un rol important în siguranța rutieră." data-en="Speed is not the only determining factor in accidents and fines, suggesting that other factors play an important role in road safety.">
+                        Viteza nu este singurul factor determinant în accidente și amenzi, 
+                        sugerând că alți factori joacă un rol important în siguranța rutieră.
+                    </div>
+                </div>
+                
+                <div class="finding-card">
+                    <div class="finding-title" data-ro="Necesitatea Cercetării Viitoare" data-en="Need for Future Research">Necesitatea Cercetării Viitoare</div>
+                    <div class="finding-description" data-ro="Studiul evidențiază complexitatea comportamentului motociclistic și necesitatea unor cercetări aprofundate pentru înțelegerea completă a factorilor implicați." data-en="The study highlights the complexity of motorcycling behavior and the need for in-depth research for a complete understanding of the factors involved.">
+                        Studiul evidențiază complexitatea comportamentului motociclistic și 
+                        necesitatea unor cercetări aprofundate pentru înțelegerea completă a factorilor implicați.
+                    </div>
+                </div>
+            </div>
+
+            <h3 id="practicalImplications" data-ro="📈 Implicații Practice" data-en="📈 Practical Implications">📈 Implicații Practice</h3>
+            <ul id="practicalList" style="font-size: 1.1em; line-height: 1.8; margin: 20px 0;" data-ro="<li>✅ <strong>Campanii de siguranță adaptate:</strong> Mesaje segmentate pentru fiecare gen</li><li>✅ <strong>Educație rutieră specializată:</strong> Programe de formare pentru motocicliști</li><li>✅ <strong>Politici publice informate:</strong> Utilizarea datelor pentru dezvoltarea de strategii de prevenție</li><li>✅ <strong>Comunități mixte:</strong> Încurajarea interacțiunii între motocicliști de ambele genuri</li>" data-en="<li>✅ <strong>Adapted safety campaigns:</strong> Segmented messages for each gender</li><li>✅ <strong>Specialized road education:</strong> Training programs for motorcyclists</li><li>✅ <strong>Informed public policies:</strong> Using data to develop prevention strategies</li><li>✅ <strong>Mixed communities:</strong> Encouraging interaction between motorcyclists of both genders</li>">
+                <li>✅ <strong>Campanii de siguranță adaptate:</strong> Mesaje segmentate pentru fiecare gen</li>
+                <li>✅ <strong>Educație rutieră specializată:</strong> Programe de formare pentru motocicliști</li>
+                <li>✅ <strong>Politici publice informate:</strong> Utilizarea datelor pentru dezvoltarea de strategii de prevenție</li>
+                <li>✅ <strong>Comunități mixte:</strong> Încurajarea interacțiunii între motocicliști de ambele genuri</li>
+            </ul>
+
+            <h3 id="studyLimitations" data-ro="🔬 Limitele Studiului" data-en="🔬 Study Limitations">🔬 Limitele Studiului</h3>
+            <ul id="limitationsList" style="font-size: 1.1em; line-height: 1.8; margin: 20px 0;" data-ro="<li>⚠️ <strong>Eșantion limitat:</strong> N = 86, nereprezentativ pentru întreaga populație</li><li>⚠️ <strong>Auto-raportarea:</strong> Posibile biasuri de dezirabilitate socială</li><li>⚠️ <strong>Design transversal:</strong> Nu permite stabilirea relațiilor cauzale</li><li>⚠️ <strong>Măsurarea anxietății:</strong> Doar orientativă, nu validată complet</li>" data-en="<li>⚠️ <strong>Limited sample:</strong> N = 86, not representative of the entire population</li><li>⚠️ <strong>Self-reporting:</strong> Possible social desirability biases</li><li>⚠️ <strong>Cross-sectional design:</strong> Does not allow establishing causal relationships</li><li>⚠️ <strong>Anxiety measurement:</strong> Only indicative, not fully validated</li>">
+                <li>⚠️ <strong>Eșantion limitat:</strong> N = 86, nereprezentativ pentru întreaga populație</li>
+                <li>⚠️ <strong>Auto-raportarea:</strong> Posibile biasuri de dezirabilitate socială</li>
+                <li>⚠️ <strong>Design transversal:</strong> Nu permite stabilirea relațiilor cauzale</li>
+                <li>⚠️ <strong>Măsurarea anxietății:</strong> Doar orientativă, nu validată complet</li>
+            </ul>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-brand">
+                        <div class="footer-logo">🏍️</div>
+                        <div>
+                            <h3 class="footer-title" id="footerTitle" data-ro="Profilul Motociclistului" data-en="Motorcyclist Profile">Profilul Motociclistului</h3>
+                            <p class="footer-subtitle" id="footerSubtitle" data-ro="Cercetare Științifică - Diferențe de Gen" data-en="Scientific Research - Gender Differences">Cercetare Științifică - Diferențe de Gen</p>
+                        </div>
+                    </div>
+                    <p id="footerDescription" data-ro="🌐 Cercetare accesibilă pentru comunitatea de motocicliști din România" data-en="🌐 Accessible research for the Romanian motorcyclist community">🌐 Cercetare accesibilă pentru comunitatea de motocicliști din România</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 id="footerAuthor" data-ro="👨‍🎓 Autor" data-en="👨‍🎓 Author">👨‍🎓 Autor</h4>
+                    <p><strong>Alexandru-Mihail SIMION</strong></p>
+                    <p id="footerInstitution" data-ro="Universitatea din București, FPSE" data-en="University of Bucharest, FPSE">Universitatea din București, FPSE</p>
+                    <p id="footerType" data-ro="Disertație de Masterat 2025" data-en="Master's Thesis 2025">Disertație de Masterat 2025</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 id="footerContact" data-ro="📧 Contact" data-en="📧 Contact">📧 Contact</h4>
+                    <p><a href="mailto:psyalexsimion@gmail.com">psyalexsimion@gmail.com</a></p>
+                    <div class="social-links">
+                        <a href="https://www.psyalexsimion.com" target="_blank" title="Website">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/simionalexandrumihail/" target="_blank" title="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/PsyAlexSimion/" target="_blank" title="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-description" id="footerDescriptionBottom" data-ro="Cercetare științifică dedicată comunității de motocicliști din România" data-en="Scientific research dedicated to the Romanian motorcyclist community">Cercetare științifică dedicată comunității de motocicliști din România</p>
+                <p class="copyright">
+                    <span>© 2025 Alex Simion</span>
+                    <span class="footer-divider">|</span>
+                    <span id="footerDev" data-ro="Dezvoltat și testat de Alex Simion" data-en="Developed and tested by Alex Simion">Dezvoltat și testat de Alex Simion</span>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <button class="scroll-to-top" onclick="scrollToTop()">↑</button>
+
+    <!-- Modal pentru zoom -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-title" id="modalTitle"></div>
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Chart filtering functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const charts = document.querySelectorAll('.chart-container');
+                
+                charts.forEach(chart => {
+                    if (filter === 'all' || chart.getAttribute('data-category') === filter) {
+                        chart.classList.remove('hidden');
+                    } else {
+                        chart.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Scroll to top functionality
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollBtn = document.querySelector('.scroll-to-top');
+            if (window.pageYOffset > 300) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+
+        // Add animation to stat cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all finding cards and chart containers
+        document.querySelectorAll('.finding-card, .chart-container').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Add hover effects for better interactivity
+        document.querySelectorAll('.finding-card, .chart-container').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Add loading animation for images
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('load', function() {
+                this.style.opacity = '1';
+            });
+            
+            img.style.opacity = '0';
+            img.style.transition = 'opacity 0.3s ease';
+        });
+
+        // Add click tracking for analytics (placeholder)
+        function trackClick(element, action) {
+            console.log(`Clicked: ${element} - Action: ${action}`);
+            // Here you would integrate with your analytics service
+        }
+
+        // Track navigation clicks
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                trackClick('navigation', this.textContent.trim());
+            });
+        });
+
+        // Track filter usage
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                trackClick('filter', this.getAttribute('data-filter'));
+            });
+        });
+
+        // Modal functions
+        function openModal(imageSrc, title) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            modal.style.display = 'block';
+            modalImg.src = imageSrc;
+            modalTitle.textContent = title;
+            
+            // Prevent body scroll when modal is open
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Add zoom buttons to all chart images
+        function addZoomButtons() {
+            const chartContainers = document.querySelectorAll('.chart-container');
+            
+            chartContainers.forEach(container => {
+                const img = container.querySelector('img');
+                const title = container.querySelector('.chart-title').textContent;
+                
+                if (img && !container.querySelector('.zoom-btn')) {
+                    // Add click event to image
+                    img.style.cursor = 'pointer';
+                    img.addEventListener('click', function() {
+                        openModal(img.src, title);
+                    });
+                    
+                    // Create and add zoom button
+                    const zoomBtn = document.createElement('button');
+                    zoomBtn.className = 'zoom-btn';
+                    zoomBtn.innerHTML = '🔍';
+                    zoomBtn.onclick = function() {
+                        openModal(img.src, title);
+                    };
+                    
+                    container.appendChild(zoomBtn);
+                }
+            });
+        }
+
+        function toggleExpandable(id) {
+            const content = document.getElementById(id);
+            const button = content.previousElementSibling;
+            
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                button.classList.remove('expanded');
+                button.querySelector('.expand-text').textContent = 'Vezi toate statisticile detaliate';
+            } else {
+                content.classList.add('expanded');
+                button.classList.add('expanded');
+                button.querySelector('.expand-text').textContent = 'Ascunde statisticile detaliate';
+            }
+        }
+
+        // Initialize zoom buttons when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            addZoomButtons();
+        });
+
+        // Re-add zoom buttons when filters are applied
+        const originalFilterFunction = document.querySelectorAll('.filter-btn')[0].onclick;
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                setTimeout(addZoomButtons, 100); // Small delay to ensure DOM is updated
+            });
+        });
+
+        // Language toggle functionality
+        let currentLanguage = 'ro';
+        
+        const translations = {
+            ro: {
+                mainTitle: "🏍️ Profilul Motociclistului Român",
+                subtitle: "Cercetare Științifică despre Diferențele de Gen în Comportamentul de Condus",
+                participants: "Participanți",
+                analyzedCharts: "Grafice Analizate", 
+                mainHypotheses: "Ipoteze Principale",
+                confirmedHypothesis: "Ipoteză Confirmată",
+                mainResults: "📊 Rezultate Principale",
+                chartsAnalysis: "📈 Grafice și Analize",
+                methodology: "🔬 Metodologie",
+                recommendations: "💡 Recomandări",
+                conclusions: "🎯 Concluzii",
+                topScores: "🏆 Scorurile Cele Mai Ridicate (din 91 de completări)",
+                demographic: "👥 Demografice",
+                motorcycles: "🏍️ Motociclete",
+                behavior: "🚀 Comportament",
+                safety: "⚠️ Siguranță",
+                family: "👨‍👩‍👧‍👦 Familie",
+                detailedStats: "📈 Statistici Detaliate",
+                seeAllStats: "Vezi toate statisticile detaliate",
+                hideStats: "Ascunde statisticile detaliate",
+                footerTitle: "Profilul Motociclistului",
+                footerSubtitle: "Cercetare Științifică - Diferențe de Gen",
+                footerAuthor: "👨‍🎓 Autor",
+                footerInstitution: "Universitatea din București, FPSE",
+                footerType: "Disertație de Masterat 2025",
+                footerContact: "📧 Contact",
+                footerDescription: "🌐 Cercetare accesibilă pentru comunitatea de motocicliști din România",
+                footerDescriptionBottom: "Cercetare științifică dedicată comunității de motocicliști din România",
+                footerDev: "Dezvoltat și testat de Alex Simion",
+                filterTitle: "🔍 Filtrează Graficele",
+                keyFindings: "🔍 Descoperiri Cheie",
+                practicalImplications: "📈 Implicații Practice",
+                studyLimitations: "🔬 Limitele Studiului",
+                studyDesign: "📋 Designul Studiului",
+                studyDesignDesc: "Studiu cantitativ, descriptiv și corelațional cu abordare transversală. Datele au fost colectate o singură dată, oferind o \"poză\" de moment a comunității motocicliștilor din România.",
+                sample: "👥 Eșantionul",
+                sampleDesc: "N = 91 motocicliști români (bărbați și femei) cu vârsta minimă de 16 ani. Din aceștia, 86 au avut date complete și valide pentru analizele statistice. Eșantion de conveniență distribuit prin grupul Facebook \"MOTOCICLISM.ro\" (peste 51.000 de membri).",
+                measurementInstruments: "📊 Instrumente de Măsurare",
+                measurementInstrumentsDesc: "Chestionar online structurat cu secțiuni pentru: date demografice, experiență moto, comportamente de condus, siguranță și riscuri, factori personali și anxietate (7 itemi preluați din DASS-21).",
+                statisticalAnalysis: "🔢 Analiza Statistică",
+                statisticalAnalysisDesc: "Teste t pentru eșantioane independente, Chi-pătrat, corelații Spearman, regresie liniară și analiză de mediere. Pragul de semnificație: p < 0.05. Software: R Studio.",
+                segmentedSafety: "🛡️ Campanii de Siguranță Segmentate",
+                segmentedSafetyDesc: "Dezvoltarea de mesaje de siguranță rutieră adaptate specificului fiecărui gen, ținând cont de diferențele identificate în comportamentul de condus.",
+                educationAwareness: "📚 Educație și Conștientizare",
+                educationAwarenessDesc: "Organizarea de sesiuni de educație rutieră specifice pentru motocicliști, cu accent pe factorii de risc și tehnici de condus defensiv.",
+                communitySupport: "🤝 Comunitate și Sprijin",
+                communitySupportDesc: "Încurajarea formării de comunități mixte de motocicliști care să promoveze schimbul de experiențe și învățături între genuri.",
+                continuousResearch: "🔬 Cercetare Continuă",
+                continuousResearchDesc: "Susținerea unor studii mai ample și reprezentative pentru a înțelege mai bine factorii care influențează comportamentul motociclistic în România.",
+                publicPolicies: "⚖️ Politici Publice",
+                publicPoliciesDesc: "Utilizarea rezultatelor pentru informarea politicilor publice privind siguranța rutieră și dezvoltarea de programe de prevenție a accidentelor.",
+                // Chart titles
+                chartAgeDistribution: "Distribuția Vârstei Participanților",
+                chartEducationLevel: "Nivel educație",
+                chartOccupation: "Ocupația",
+                chartChildren: "Aveți copii?",
+                chartCurrentlyRiding: "Conduceți în prezent motocicleta?",
+                chartInspiration: "Exista cineva care v-a inspirat pasiunea pentru motociclete?",
+                chartLicenseYears: "De câți ani aveți permisul pentru categoria A?",
+                chartStarterBrand: "Marca motorului de început",
+                chartStarterModel: "Model motorului de început",
+                chartHorsepower: "Câți cai putere (model de început)",
+                chartEngineCapacity: "Capacitatea cilindrică a motorului?",
+                chartMaxSpeedRiding: "Viteza maximă cu care ați mers când conduceați motocicleta?",
+                chartMaxSpeedPassenger: "Viteza maximă cu care ați mers ca pasager?",
+                chartMinorIncidents: "Ați avut incidente minore cu motocicleta până acum?",
+                chartMinorIncidentsCount: "Dacă da, câte incidente minore ați avut?",
+                chartMajorAccidents: "Ați avut accidente majore cu motocicleta până acum?",
+                chartFines: "Ați luat amendă vreodată când conduceați motocicleta?",
+                chartMotivation: "Ce vă determină să conduceți motocicleta?",
+                chartStoppedAfterChildren: "V-ați oprit din condus după ce ați făcut copii?",
+                chartRidingFrequency: "Cât de des conduceți motocicleta în sezon?",
+                chartBoxplotSpeed: "Boxplot Viteza Maximă pe Gen",
+                chartAnxietyCorrelation: "Corelația dintre Anxietate și Viteza Maximă"
+            },
+            en: {
+                mainTitle: "🏍️ Romanian Motorcyclist Profile",
+                subtitle: "Scientific Research on Gender Differences in Driving Behavior",
+                participants: "Participants",
+                analyzedCharts: "Analyzed Charts",
+                mainHypotheses: "Main Hypotheses", 
+                confirmedHypothesis: "Confirmed Hypothesis",
+                mainResults: "📊 Main Results",
+                chartsAnalysis: "📈 Charts and Analysis",
+                methodology: "🔬 Methodology",
+                recommendations: "💡 Recommendations",
+                conclusions: "🎯 Conclusions",
+                topScores: "🏆 Highest Scores (from 91 completions)",
+                demographic: "👥 Demographics",
+                motorcycles: "🏍️ Motorcycles",
+                behavior: "🚀 Behavior",
+                safety: "⚠️ Safety",
+                family: "👨‍👩‍👧‍👦 Family",
+                detailedStats: "📈 Detailed Statistics",
+                seeAllStats: "See all detailed statistics",
+                hideStats: "Hide detailed statistics",
+                footerTitle: "Motorcyclist Profile",
+                footerSubtitle: "Scientific Research - Gender Differences",
+                footerAuthor: "👨‍🎓 Author",
+                footerInstitution: "University of Bucharest, FPSE",
+                footerType: "Master's Thesis 2025",
+                footerContact: "📧 Contact",
+                footerDescription: "🌐 Accessible research for the Romanian motorcyclist community",
+                footerDescriptionBottom: "Scientific research dedicated to the Romanian motorcyclist community",
+                footerDev: "Developed and tested by Alex Simion",
+                filterTitle: "🔍 Filter Charts",
+                keyFindings: "🔍 Key Findings",
+                practicalImplications: "📈 Practical Implications",
+                studyLimitations: "🔬 Study Limitations",
+                studyDesign: "📋 Study Design",
+                studyDesignDesc: "Quantitative, descriptive, and correlational study with a cross-sectional approach. Data was collected once, providing a \"snapshot\" of the motorcyclist community in Romania.",
+                sample: "👥 Sample",
+                sampleDesc: "N = 91 Romanian motorcyclists (men and women) with a minimum age of 16 years. Of these, 86 had complete and valid data for statistical analyses. Convenience sample distributed through the Facebook group \"MOTOCICLISM.ro\" (over 51,000 members).",
+                measurementInstruments: "📊 Measurement Instruments",
+                measurementInstrumentsDesc: "Online structured questionnaire with sections for: demographic data, motorcycle experience, driving behaviors, safety and risks, personal factors, and anxiety (7 items taken from DASS-21).",
+                statisticalAnalysis: "🔢 Statistical Analysis",
+                statisticalAnalysisDesc: "t-tests for independent samples, Chi-square, Spearman correlations, linear regression and mediation analysis. Significance level: p < 0.05. Software: R Studio.",
+                segmentedSafety: "🛡️ Segmented Safety Campaigns",
+                segmentedSafetyDesc: "Development of road safety messages adapted to the specific characteristics of each gender, taking into account the differences identified in driving behavior.",
+                educationAwareness: "📚 Education and Awareness",
+                educationAwarenessDesc: "Organization of road education sessions specifically for motorcyclists, with emphasis on risk factors and defensive driving techniques.",
+                communitySupport: "🤝 Community and Support",
+                communitySupportDesc: "Encouraging the formation of mixed motorcyclist communities that promote the exchange of experiences and learning between genders.",
+                continuousResearch: "🔬 Continuous Research",
+                continuousResearchDesc: "Supporting broader and more representative studies to better understand the factors that influence motorcycling behavior in Romania.",
+                publicPolicies: "⚖️ Public Policies",
+                publicPoliciesDesc: "Using the results to inform public policies regarding road safety and developing accident prevention programs.",
+                // Chart titles
+                chartAgeDistribution: "Participants' Age Distribution",
+                chartEducationLevel: "Education Level",
+                chartOccupation: "Occupation",
+                chartChildren: "Do you have children?",
+                chartCurrentlyRiding: "Do you currently ride a motorcycle?",
+                chartInspiration: "Is there someone who inspired your passion for motorcycles?",
+                chartLicenseYears: "How many years have you had your category A license?",
+                chartStarterBrand: "Starter motorcycle brand",
+                chartStarterModel: "Starter motorcycle model",
+                chartHorsepower: "Horsepower (starter model)",
+                chartEngineCapacity: "Engine capacity?",
+                chartMaxSpeedRiding: "Maximum speed you've reached while riding a motorcycle?",
+                chartMaxSpeedPassenger: "Maximum speed you've reached as a passenger?",
+                chartMinorIncidents: "Have you had minor incidents with your motorcycle so far?",
+                chartMinorIncidentsCount: "If yes, how many minor incidents have you had?",
+                chartMajorAccidents: "Have you had major accidents with your motorcycle so far?",
+                chartFines: "Have you ever received a fine while riding a motorcycle?",
+                chartMotivation: "What motivates you to ride a motorcycle?",
+                chartStoppedAfterChildren: "Did you stop riding after having children?",
+                chartRidingFrequency: "How often do you ride your motorcycle during the season?",
+                chartBoxplotSpeed: "Boxplot Maximum Speed by Gender",
+                chartAnxietyCorrelation: "Correlation between Anxiety and Maximum Speed"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'ro' ? 'en' : 'ro';
+            const btn = document.getElementById('langBtn');
+            btn.textContent = currentLanguage === 'ro' ? 'EN' : 'RO';
+            
+            // Update main elements
+            document.getElementById('mainTitle').textContent = translations[currentLanguage].mainTitle;
+            document.getElementById('subtitle').textContent = translations[currentLanguage].subtitle;
+            
+            // Update all elements with data attributes
+            document.querySelectorAll('[data-ro][data-en]').forEach(element => {
+                const key = element.getAttribute('data-' + currentLanguage);
+                if (key) {
+                    if (element.id === 'sampleInfo' || element.id === 'practicalList' || element.id === 'limitationsList') {
+                        element.innerHTML = key; // Use innerHTML for HTML content
+                    } else {
+                        element.textContent = key;
+                    }
+                }
+            });
+            
+            // Update filter buttons specifically
+            const filterButtons = document.querySelectorAll('.filter-btn[data-ro][data-en]');
+            filterButtons.forEach(button => {
+                const key = button.getAttribute('data-' + currentLanguage);
+                if (key) {
+                    button.textContent = key;
+                }
+            });
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navTexts = [
+                translations[currentLanguage].mainResults,
+                translations[currentLanguage].chartsAnalysis,
+                translations[currentLanguage].methodology,
+                translations[currentLanguage].recommendations,
+                translations[currentLanguage].conclusions
+            ];
+            navLinks.forEach((link, index) => {
+                if (navTexts[index]) {
+                    link.textContent = navTexts[index];
+                }
+            });
+            
+            // Update section headers
+            const sectionHeaders = document.querySelectorAll('h2, h3');
+            sectionHeaders.forEach(header => {
+                const text = header.textContent;
+                if (text.includes('Scorurile Cele Mai Ridicate')) {
+                    header.textContent = translations[currentLanguage].topScores;
+                } else if (text.includes('Statistici Detaliate')) {
+                    header.textContent = translations[currentLanguage].detailedStats;
+                } else if (text.includes('Filtrează Graficele')) {
+                    header.textContent = translations[currentLanguage].filterTitle;
+                } else if (text.includes('Descoperiri Cheie')) {
+                    header.textContent = translations[currentLanguage].keyFindings;
+                } else if (text.includes('Implicații Practice')) {
+                    header.textContent = translations[currentLanguage].practicalImplications;
+                } else if (text.includes('Limitele Studiului')) {
+                    header.textContent = translations[currentLanguage].studyLimitations;
+                }
+            });
+            
+            // Update category headers
+            const categoryHeaders = document.querySelectorAll('.category-section h4');
+            const categoryTexts = [
+                translations[currentLanguage].demographic,
+                translations[currentLanguage].motorcycles,
+                translations[currentLanguage].behavior,
+                translations[currentLanguage].safety,
+                translations[currentLanguage].family
+            ];
+            categoryHeaders.forEach((header, index) => {
+                if (categoryTexts[index]) {
+                    header.textContent = categoryTexts[index];
+                }
+            });
+
+            // Update methodology and recommendation elements
+            const methodologyElements = document.querySelectorAll('.methodology-item h4, .methodology-item p');
+            methodologyElements.forEach(element => {
+                const text = element.textContent;
+                if (text.includes('Designul Studiului')) {
+                    if (element.tagName === 'H4') {
+                        element.textContent = translations[currentLanguage].studyDesign;
+                    } else {
+                        element.textContent = translations[currentLanguage].studyDesignDesc;
+                    }
+                } else if (text.includes('Eșantionul')) {
+                    if (element.tagName === 'H4') {
+                        element.textContent = translations[currentLanguage].sample;
+                    } else {
+                        element.textContent = translations[currentLanguage].sampleDesc;
+                    }
+                } else if (text.includes('Instrumente de Măsurare')) {
+                    if (element.tagName === 'H4') {
+                        element.textContent = translations[currentLanguage].measurementInstruments;
+                    } else {
+                        element.textContent = translations[currentLanguage].measurementInstrumentsDesc;
+                    }
+                } else if (text.includes('Analiza Statistică')) {
+                    if (element.tagName === 'H4') {
+                        element.textContent = translations[currentLanguage].statisticalAnalysis;
+                    } else {
+                        element.textContent = translations[currentLanguage].statisticalAnalysisDesc;
+                    }
+                }
+            });
+
+            const recommendationElements = document.querySelectorAll('.recommendation-item h4, .recommendation-item p');
+            recommendationElements.forEach(element => {
+                const text = element.textContent;
+                if (text.includes('Campanii de Siguranță Segmentate')) {
+                    if (element.tagName === 'H4') {
+                        element.textContent = translations[currentLanguage].segmentedSafety;
+                    } else {
+                        element.textContent = translations[currentLanguage].segmentedSafetyDesc;
+                    }
+                } else if (text.includes('Educație și Conștientizare')) {
+                    if (element.tagName === 'H4') {
+                        element.textContent = translations[currentLanguage].educationAwareness;
+                    } else {
+                        element.textContent = translations[currentLanguage].educationAwarenessDesc;
+                    }
+                } else if (text.includes('Comunitate și Sprijin')) {
+                    if (element.tagName === 'H4') {
+                        element.textContent = translations[currentLanguage].communitySupport;
+                    } else {
+                        element.textContent = translations[currentLanguage].communitySupportDesc;
+                    }
+                } else if (text.includes('Cercetare Continuă')) {
+                    if (element.tagName === 'H4') {
+                        element.textContent = translations[currentLanguage].continuousResearch;
+                    } else {
+                        element.textContent = translations[currentLanguage].continuousResearchDesc;
+                    }
+                } else if (text.includes('Politici Publice')) {
+                    if (element.tagName === 'H4') {
+                        element.textContent = translations[currentLanguage].publicPolicies;
+                    } else {
+                        element.textContent = translations[currentLanguage].publicPoliciesDesc;
+                    }
+                }
+            });
+
+            // Update chart titles
+            const chartTitles = document.querySelectorAll('.chart-title');
+            chartTitles.forEach(title => {
+                const text = title.textContent;
+                if (text.includes('Distribuția Vârstei Participanților')) {
+                    title.textContent = translations[currentLanguage].chartAgeDistribution;
+                } else if (text.includes('Nivel educație')) {
+                    title.textContent = translations[currentLanguage].chartEducationLevel;
+                } else if (text.includes('Ocupația')) {
+                    title.textContent = translations[currentLanguage].chartOccupation;
+                } else if (text.includes('Aveți copii?')) {
+                    title.textContent = translations[currentLanguage].chartChildren;
+                } else if (text.includes('Conduceți în prezent motocicleta?')) {
+                    title.textContent = translations[currentLanguage].chartCurrentlyRiding;
+                } else if (text.includes('Exista cineva care v-a inspirat pasiunea pentru motociclete?')) {
+                    title.textContent = translations[currentLanguage].chartInspiration;
+                } else if (text.includes('De câți ani aveți permisul pentru categoria A?')) {
+                    title.textContent = translations[currentLanguage].chartLicenseYears;
+                } else if (text.includes('Marca motorului de început')) {
+                    title.textContent = translations[currentLanguage].chartStarterBrand;
+                } else if (text.includes('Model motorului de început')) {
+                    title.textContent = translations[currentLanguage].chartStarterModel;
+                } else if (text.includes('Câți cai putere (model de început)')) {
+                    title.textContent = translations[currentLanguage].chartHorsepower;
+                } else if (text.includes('Capacitatea cilindrică a motorului?')) {
+                    title.textContent = translations[currentLanguage].chartEngineCapacity;
+                } else if (text.includes('Viteza maximă cu care ați mers când conduceați motocicleta?')) {
+                    title.textContent = translations[currentLanguage].chartMaxSpeedRiding;
+                } else if (text.includes('Viteza maximă cu care ați mers ca pasager?')) {
+                    title.textContent = translations[currentLanguage].chartMaxSpeedPassenger;
+                } else if (text.includes('Ați avut incidente minore cu motocicleta până acum?')) {
+                    title.textContent = translations[currentLanguage].chartMinorIncidents;
+                } else if (text.includes('Dacă da, câte incidente minore ați avut?')) {
+                    title.textContent = translations[currentLanguage].chartMinorIncidentsCount;
+                } else if (text.includes('Ați avut accidente majore cu motocicleta până acum?')) {
+                    title.textContent = translations[currentLanguage].chartMajorAccidents;
+                } else if (text.includes('Ați luat amendă vreodată când conduceați motocicleta?')) {
+                    title.textContent = translations[currentLanguage].chartFines;
+                } else if (text.includes('Ce vă determină să conduceți motocicleta?')) {
+                    title.textContent = translations[currentLanguage].chartMotivation;
+                } else if (text.includes('V-ați oprit din condus după ce ați făcut copii?')) {
+                    title.textContent = translations[currentLanguage].chartStoppedAfterChildren;
+                } else if (text.includes('Cât de des conduceți motocicleta în sezon?')) {
+                    title.textContent = translations[currentLanguage].chartRidingFrequency;
+                } else if (text.includes('Boxplot Viteza Maximă pe Gen')) {
+                    title.textContent = translations[currentLanguage].chartBoxplotSpeed;
+                } else if (text.includes('Corelația dintre Anxietate și Viteza Maximă')) {
+                    title.textContent = translations[currentLanguage].chartAnxietyCorrelation;
+                }
+            });
+            
+            // Update expandable button text
+            const expandButtons = document.querySelectorAll('.expand-text');
+            expandButtons.forEach(button => {
+                if (button.textContent.includes('Vezi toate')) {
+                    button.textContent = translations[currentLanguage].seeAllStats;
+                } else if (button.textContent.includes('Ascunde')) {
+                    button.textContent = translations[currentLanguage].hideStats;
+                }
+            });
+            
+            // Update footer elements
+            const footerElements = [
+                { id: 'footerTitle', key: 'footerTitle' },
+                { id: 'footerSubtitle', key: 'footerSubtitle' },
+                { id: 'footerAuthor', key: 'footerAuthor' },
+                { id: 'footerInstitution', key: 'footerInstitution' },
+                { id: 'footerType', key: 'footerType' },
+                { id: 'footerContact', key: 'footerContact' },
+                { id: 'footerDescription', key: 'footerDescription' },
+                { id: 'footerDescriptionBottom', key: 'footerDescriptionBottom' },
+                { id: 'footerDev', key: 'footerDev' }
+            ];
+            
+            footerElements.forEach(element => {
+                const el = document.getElementById(element.id);
+                if (el) {
+                    el.textContent = translations[currentLanguage][element.key];
+                }
+            });
+        }
+    </script>
+</body>
+</html>

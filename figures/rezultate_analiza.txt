@@ -1,0 +1,80 @@
+
+	Two Sample t-test
+
+data:  viteza_max by sex
+t = -2.8796, df = 84, p-value = 0.00505
+alternative hypothesis: true difference in means between group Feminin and group Masculin is not equal to 0
+95 percent confidence interval:
+ -51.76746  -9.47462
+sample estimates:
+ mean in group Feminin mean in group Masculin 
+              156.2059               186.8269 
+
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  viteza_max by sex
+W = 557.5, p-value = 0.003926
+alternative hypothesis: true location shift is not equal to 0
+
+
+	Pearson's Chi-squared test with Yates' continuity correction
+
+data:  table(data$accidente_majore, data$sex)
+X-squared = 0.16654, df = 1, p-value = 0.6832
+
+
+	Pearson's Chi-squared test with Yates' continuity correction
+
+data:  table(data$amenzi, data$sex)
+X-squared = 1.9198, df = 1, p-value = 0.1659
+
+
+	Spearman's rank correlation rho
+
+data:  data$anxietate and data$viteza_max
+S = 103291, p-value = 0.8156
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+0.02551379 
+
+
+Call:
+lm(formula = viteza_max ~ anxietate + sex, data = data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-109.557  -30.848   -2.881   27.043  107.335 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  145.988      9.927  14.706  < 2e-16 ***
+anxietate      2.554      1.414   1.807  0.07438 .  
+sexMasculin   33.568     10.619   3.161  0.00219 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 47.58 on 83 degrees of freedom
+  (5 observations deleted due to missingness)
+Multiple R-squared:  0.1243,	Adjusted R-squared:  0.1032 
+F-statistic: 5.891 on 2 and 83 DF,  p-value: 0.004053
+
+
+Causal Mediation Analysis 
+
+Nonparametric Bootstrap Confidence Intervals with the Percentile Method
+
+               Estimate 95% CI Lower 95% CI Upper p-value   
+ACME            -2.9475      -9.7382         1.66   0.254   
+ADE             33.5685      11.8469        53.89   0.008 **
+Total Effect    30.6210      10.5091        49.91   0.010 **
+Prop. Mediated  -0.0963      -0.4231         0.06   0.260   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Sample Size Used: 86 
+
+
+Simulations: 1000 
+
